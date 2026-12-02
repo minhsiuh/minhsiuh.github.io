@@ -1,7 +1,22 @@
 {
   "section": "talks",
-  "updatedAt": "2026-12-02T01:40:00.000Z",
+  "updatedAt": "2026-12-02T01:51:19.000Z",
   "items": [
+    {
+      "id": "talks-qip-2027-linear-time-quantum-error-correcting-codes",
+      "contentHtml": "Adam Wills, Ting-Chun Lin, Rachel Yun Zhang, Min-Hsiu Hsieh. Linear-Time Encodable and Decodable Quantum Error-Correcting Codes. Accepted Talk in The 30th Conference on Quantum Information Processing (QIP 2027), Singapore, 20-26/02/2027.",
+      "title": "Linear-Time Encodable and Decodable Quantum Error-Correcting Codes",
+      "authors": [
+        "Adam Wills",
+        "Ting-Chun Lin",
+        "Rachel Yun Zhang",
+        "Min-Hsiu Hsieh"
+      ],
+      "venue": "The 30th Conference on Quantum Information Processing (QIP 2027)",
+      "date": "20-26/02/2027",
+      "location": "Singapore",
+      "type": "Accepted Talk"
+    },
     {
       "id": "talks-qip-2027-simplified-quantum-weight-reduction",
       "contentHtml": "Min-Hsiu Hsieh, Xingjian Li, Ting-Chun Lin. Simplified Quantum Weight Reduction with Optimal Bounds. Accepted Talk in The 30th Conference on Quantum Information Processing (QIP 2027), Singapore, 20-26/02/2027.",
