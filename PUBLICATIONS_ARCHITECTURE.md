@@ -205,3 +205,10 @@ node scripts/validate-publications.mjs --check-links
 - `scripts/validate-publications.mjs`
 - `data/publications.*.json`
 - `WORKFLOW.md` (project workflow governance)
+
+## 10) Publication statistics charts
+
+- The journal and Conference Publications & Talks charts in `publications.html` compute their counts and bar widths from the structured publication JSON at page load. Do not maintain duplicated numeric totals or widths in HTML.
+- Journal chart counts use `item.article.journal`; talk venue counts use structured `item.venue`; proceedings counts use `item.inproceedings.booktitle`. Keep aliases and the featured venue list in the chart configuration, not in manually copied counts.
+- When a new venue/journal category is intended for the chart, add its display name and matching rule to the configuration; existing category counts then update automatically whenever their source JSON changes.
+- Acceptance notices belong in Latest News. Do not count an accepted-but-unpublished journal article in journal publication statistics or add it to Journal Articles until publication metadata is verified and the Publications record is updated.
