@@ -1,7 +1,21 @@
 {
   "section": "talks",
-  "updatedAt": "2026-09-18T05:44:00.000Z",
+  "updatedAt": "2026-12-02T01:40:00.000Z",
   "items": [
+    {
+      "id": "talks-qip-2027-simplified-quantum-weight-reduction",
+      "contentHtml": "Min-Hsiu Hsieh, Xingjian Li, Ting-Chun Lin. Simplified Quantum Weight Reduction with Optimal Bounds. Accepted Talk in The 30th Conference on Quantum Information Processing (QIP 2027), Singapore, 20-26/02/2027.",
+      "title": "Simplified Quantum Weight Reduction with Optimal Bounds",
+      "authors": [
+        "Min-Hsiu Hsieh",
+        "Xingjian Li",
+        "Ting-Chun Lin"
+      ],
+      "venue": "The 30th Conference on Quantum Information Processing (QIP 2027)",
+      "date": "20-26/02/2027",
+      "location": "Singapore",
+      "type": "Accepted Talk"
+    },
     {
       "id": "talks-qtml-2026-aqer",
       "contentHtml": "Kaining Zhang, Xinbiao Wang, Yuxuan Du, Min-Hsiu Hsieh, Dacheng Tao. AQER: A Scalable and Efficient Data Loader for Digital Quantum Computers. Talk in The 10th International Conference on Quantum Techniques in Machine Learning (QTML 2026), Jan Mouton Learning Centre, Stellenbosch University, Stellenbosch, South Africa, 06-11/12/2026.",
