@@ -212,3 +212,12 @@ node scripts/validate-publications.mjs --check-links
 - Journal chart counts use `item.article.journal`; talk venue counts use structured `item.venue`; proceedings counts use `item.inproceedings.booktitle`. Keep aliases and the featured venue list in the chart configuration, not in manually copied counts.
 - When a new venue/journal category is intended for the chart, add its display name and matching rule to the configuration; existing category counts then update automatically whenever their source JSON changes.
 - Acceptance notices belong in Latest News. Do not count an accepted-but-unpublished journal article in journal publication statistics or add it to Journal Articles until publication metadata is verified and the Publications record is updated.
+
+## IACR ePrint preprints
+
+The existing preprint list and `#arxiv` anchor also support IACR entries in
+`data/publications.arxiv.json`. Store these as `item.eprint` with structured
+`title/authors/year/id/url` fields (e.g. ID `2026/3121`), never as an arXiv ID.
+The renderer labels the archive explicitly and generates `@misc` BibTeX with
+`howpublished = {Cryptology {ePrint} Archive, Paper <id>}` and its official URL.
+Existing arXiv entries and stable IDs are preserved.

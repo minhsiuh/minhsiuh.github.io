@@ -32,7 +32,7 @@ function normalizeDoi(value = '') {
 }
 
 function structuredFields(item = {}) {
-  return item.arxiv || item.article || item.inproceedings || item.book || null;
+  return item.arxiv || item.eprint || item.article || item.inproceedings || item.book || null;
 }
 
 function extractYear(html) {
@@ -95,11 +95,11 @@ for (const file of files) {
     const html = item.contentHtml || '';
     const { arxiv: htmlArxiv, doi, links } = extractLinks(html);
     const arxiv = section === 'arxiv' ? item.arxiv?.url : htmlArxiv;
-    const year = section === 'arxiv' ? Number(item.arxiv?.year) || null : extractYear(html);
+    const year = section === 'arxiv' ? Number((item.arxiv || item.eprint)?.year) || null : extractYear(html);
     const structured = structuredFields(item);
 
     if (section === 'arxiv') {
-      const a = item.arxiv;
+      const a = item.arxiv || item.eprint;
       if (!a || typeof a !== 'object' || Array.isArray(a)) {
         errors.push(`${section}:${item.id} missing structured arxiv fields`);
       } else {
@@ -113,7 +113,13 @@ for (const file of files) {
         }
         if (item.contentHtml !== undefined) errors.push(`${section}:${item.id} renderer source must not depend on contentHtml`);
         const structuredId = String(a.id || '');
-        const urlId = extractArxivId(a.url || '');
+        const urlId = item.eprint ? String(a.url || '').match(/^https:\/\/eprint\.iacr\.org\/(\d{4}\/\d+)$/)?.[1] : extractArxivId(a.url || '');
+        if (item.arxiv && item.eprint) errors.push(`${section}:${item.id} ambiguous preprint archive`);
+        if (item.eprint) {
+          const key = `eprint:${urlId}`;
+          if (arxivSeen.has(key)) errors.push(`${section}:${item.id} duplicate IACR ePrint ID`);
+          arxivSeen.add(key);
+        }
         if (structuredId !== urlId) errors.push(`${section}:${item.id} arxiv.id ${structuredId} != arxiv.url ${urlId}`);
         const version = structuredId.match(/v(\d+)$/)?.[0] || '';
         if ((a.version || '') !== version) errors.push(`${section}:${item.id} arxiv.version ${a.version || '(blank)'} != ID version ${version || '(none)'}`);
@@ -173,9 +179,9 @@ for (const file of files) {
         const status = await urlStatus(url);
         if (!status.ok) errors.push(`${section}:${item.id} broken link ${url} (${status.status})`);
       }
-      if (section === 'arxiv' && item.arxiv?.url) {
-        const status = await urlStatus(item.arxiv.url);
-        if (!status.ok) errors.push(`${section}:${item.id} broken link ${item.arxiv.url} (${status.status})`);
+      if (section === 'arxiv' && structured?.url) {
+        const status = await urlStatus(structured.url);
+        if (!status.ok) errors.push(`${section}:${item.id} broken link ${structured.url} (${status.status})`);
       }
     }
   }

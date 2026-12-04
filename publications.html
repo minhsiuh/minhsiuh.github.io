@@ -51,7 +51,7 @@
             "@type": "ItemList",
             "name": "Publication categories",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "arXiv Preprints" },
+              { "@type": "ListItem", "position": 1, "name": "arXiv & IACR Preprints" },
               { "@type": "ListItem", "position": 2, "name": "Book/Book Chapters" },
               { "@type": "ListItem", "position": 3, "name": "Journal Articles" },
               { "@type": "ListItem", "position": 4, "name": "Conference Proceedings" },
@@ -763,7 +763,7 @@
         <aside class="side-nav" aria-label="Publications sections">
             <h3>Contents</h3>
             <ul>
-                <li><a href="#arxiv">arXiv Preprints</a></li>
+                <li><a href="#arxiv">arXiv &amp; IACR Preprints</a></li>
                 <li><a href="#books">Books/Chapters</a></li>
                 <li><a href="#journals">Journal Articles</a></li>
                 <li><a href="#conferences">Conference Proceedings</a></li>
@@ -786,7 +786,7 @@
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" id="arxiv-count">--</div>
-                    <div class="stat-label">arXiv Preprints</div>
+                    <div class="stat-label">arXiv &amp; IACR Preprints</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" id="total-count">--</div>
@@ -816,7 +816,7 @@
 
             <p style="margin-bottom: 20px;"><em>Note: Prior to 2018, the order of authors is generally alphabetical. From 2018, I adopted engineering convention: being a group leader, I put myself to the last in the author list.</em></p>
 
-            <h3 id="arxiv">arXiv Preprints</h3>
+            <h3 id="arxiv">arXiv &amp; IACR Preprints</h3>
             <ul class="pub-list" id="arxiv-list" aria-live="polite"></ul>
 
             <h3 id="books">Book/Book Chapters</h3>
@@ -1250,6 +1250,17 @@
                 const authors = bibEscape(item.authors);
                 const year = bibEscape(item.year || 'N/A');
 
+                if (mode === 'eprint') {
+                    const eprint = item.eprint || {};
+                    const fields = [];
+                    if (authors) fields.push(`  author = {${authors.split(/,\s*/).map((name) => name.trim()).join(' and ')}}`);
+                    if (title) fields.push(`  title = {${title}}`);
+                    if (eprint.id) fields.push(`  howpublished = {Cryptology {ePrint} Archive, Paper ${bibEscape(eprint.id)}}`);
+                    if (eprint.year) fields.push(`  year = {${bibEscape(eprint.year)}}`);
+                    if (eprint.url) fields.push(`  url = {${bibEscape(eprint.url)}}`);
+                    return `@misc{${key},\n${fields.join(',\n')}\n}`;
+                }
+
                 if (mode === 'arxiv') {
                     const arxiv = item.arxiv || {};
                     const arxivId = String(arxiv.id || extractArxivId(extra.arxivHref) || '').replace(/^arXiv:/i, '');
@@ -1368,17 +1379,20 @@
 
                     if (mode === 'card') {
                         list.innerHTML = items.map((item) => {
-                            const a = item.arxiv || {};
+                            const a = item.arxiv || item.eprint || {};
+                            const archiveLabel = item.eprint ? 'IACR ePrint' : 'arXiv';
                             const titleText = cleanTitle(a.title || '');
                             const authors = Array.isArray(a.authors) ? a.authors : [];
                             const authorText = authors.join(', ');
                             const arxivId = String(a.id || '');
                             const arxivUrl = String(a.url || '');
                             const displayId = arxivId ? `${arxivId}${a.version && !arxivId.endsWith(a.version) ? a.version : ''}` : '';
-                            const arxivLink = arxivUrl ? `<a href="${esc(arxivUrl)}" target="_blank" rel="noopener">arXiv:${esc(displayId)}</a>` : `<span class="disabled">arXiv unavailable</span>`;
+                            const arxivLink = arxivUrl ? `<a href="${esc(arxivUrl)}" target="_blank" rel="noopener">${archiveLabel}:${esc(displayId)}</a>` : `<span class="disabled">arXiv unavailable</span>`;
                             const yearPart = a.year ? ` (${a.year})` : '';
-                            const plainEnc = encodeURIComponent(`${authorText}. ${titleText}.${arxivId ? ` arXiv:${displayId}` : ''}${yearPart}.`);
-                    const bibEnc = encodeURIComponent(buildBibtex('arxiv', { title: titleText, authors: authorText, year: a.year, arxiv: a }, `${item.id}Arxiv`));
+                            const plainEnc = encodeURIComponent(`${authorText}. ${titleText}.${arxivId ? ` ${archiveLabel}:${displayId}` : ''}${yearPart}.`);
+                    const bibEnc = encodeURIComponent(item.eprint
+                                ? buildBibtex('eprint', { title: titleText, authors: authorText, year: a.year, eprint: a }, `${item.id}Eprint`)
+                                : buildBibtex('arxiv', { title: titleText, authors: authorText, year: a.year, arxiv: a }, `${item.id}Arxiv`));
                             return `
                               <li>
                                 <article class="pub-card">
