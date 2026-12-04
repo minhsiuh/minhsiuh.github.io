@@ -1,7 +1,20 @@
 {
   "section": "arxiv",
-  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "updatedAt": "2026-12-04T11:57:36.222Z",
   "items": [
+    {
+      "id": "arxiv-49",
+      "arxiv": {
+        "title": "Shallow quantum circuits beat prime modular circuits",
+        "authors": [
+          "Michael de Oliveira",
+          "Min-Hsiu Hsieh"
+        ],
+        "year": 2026,
+        "id": "2612.06204",
+        "url": "https://arxiv.org/abs/2612.06204"
+      }
+    },
     {
       "id": "arxiv-48",
       "arxiv": {
