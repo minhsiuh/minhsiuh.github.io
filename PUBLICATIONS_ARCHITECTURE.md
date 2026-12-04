@@ -213,11 +213,10 @@ node scripts/validate-publications.mjs --check-links
 - When a new venue/journal category is intended for the chart, add its display name and matching rule to the configuration; existing category counts then update automatically whenever their source JSON changes.
 - Acceptance notices belong in Latest News. Do not count an accepted-but-unpublished journal article in journal publication statistics or add it to Journal Articles until publication metadata is verified and the Publications record is updated.
 
-## IACR ePrint preprints
+## Accepted papers with IACR links
 
-The existing preprint list and `#arxiv` anchor also support IACR entries in
-`data/publications.arxiv.json`. Store these as `item.eprint` with structured
-`title/authors/year/id/url` fields (e.g. ID `2026/3121`), never as an arXiv ID.
-The renderer labels the archive explicitly and generates `@misc` BibTeX with
-`howpublished = {Cryptology {ePrint} Archive, Paper <id>}` and its official URL.
-Existing arXiv entries and stable IDs are preserved.
+Before adding a preprint, match its title against existing accepted publications.
+Merge its link into the existing record rather than creating a second entry.
+For conference papers, store the IACR report ID in `inproceedings.eprint`, its
+paper URL in `inproceedings.url`, and the conference website in `conferenceUrl`.
+Keep the accepted venue, year, stable ID, and acceptance note.

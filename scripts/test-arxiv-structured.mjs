@@ -38,26 +38,26 @@ function original(item) {
 for (const old of baseline.items) {
   const item = current.items.find(x => x.id === old.id);
   assert.ok(item, `baseline item ${old.id} missing`);
-  const a = item.arxiv || item.eprint;
+  const a = item.arxiv;
   const before = original(old);
   assert.ok(a && !('contentHtml' in item), `${item.id} not fully structured`);
   assert.equal(a.title, before.title, `${item.id} title changed`);
   assert.deepEqual(a.authors, before.authors, `${item.id} author order/content changed`);
   assert.equal(a.year, before.year, `${item.id} year changed`);
-  assert.equal(a.url, (item.eprint ? `https://eprint.iacr.org/${a.id}` : `https://arxiv.org/abs/${a.id}`), `${item.id} URL/ID mismatch`);
+  assert.equal(a.url, `https://arxiv.org/abs/${a.id}`, `${item.id} URL/ID mismatch`);
   assert.equal(a.version ? a.id.endsWith(a.version) : !/v\d+$/.test(a.id), true, `${item.id} version mismatch`);
   if (item.id !== 'arxiv-26') assert.equal(a.url, before.href, `${item.id} URL changed`);
 }
 const added = current.items.filter(x => !baseline.items.some(b => b.id === x.id));
 for (const item of added) {
-  const a = item.arxiv || item.eprint;
+  const a = item.arxiv;
   assert.ok(a && !('contentHtml' in item), `${item.id} not fully structured`);
-  assert.equal(a.url, (item.eprint ? `https://eprint.iacr.org/${a.id}` : `https://arxiv.org/abs/${a.id}`), `${item.id} URL/ID mismatch`);
+  assert.equal(a.url, `https://arxiv.org/abs/${a.id}`, `${item.id} URL/ID mismatch`);
   assert.equal(a.version ? a.id.endsWith(a.version) : !/v\\d+$/.test(a.id), true, `${item.id} version mismatch`);
 }
 const corrected = current.items.find(x => x.id === 'arxiv-26').arxiv;
 assert.equal(corrected.id, '2112.15002', 'known wrong link must point to the official matching record');
-assert.match(page, /const a = item\.arxiv \|\| item\.eprint \|\| \{\}/, 'renderer does not read structured arXiv fields');
+assert.match(page, /const a = item\.arxiv \|\| \{\}/, 'renderer does not read structured arXiv fields');
 const cardBranch = page.split("if (mode === 'card')")[1]?.split("} else if (mode === 'journal-card')")[0] || '';
 assert.ok(cardBranch && !cardBranch.includes('parseItem(') && !cardBranch.includes('contentHtml'), 'arXiv renderer still parses contentHtml');
 
@@ -90,7 +90,7 @@ for (; callEnd < cardBranch.length; callEnd++) {
 assert.equal(depth, 0, 'could not isolate actual renderer call');
 const rendererCall = cardBranch.slice(callStart, callEnd);
 const renderBibtex = new Function('buildBibtex', 'item', 'a', 'titleText', 'authorText', `return ${rendererCall};`);
-const versionedItem = current.items.find(x => x.arxiv?.version);
+const versionedItem = current.items.find(x => x.arxiv.version);
 const versioned = versionedItem.arxiv;
 const output = renderBibtex(buildBibtex, versionedItem, versioned, versioned.title, versioned.authors.join(', '));
 for (const expected of [
@@ -103,7 +103,7 @@ for (const expected of [
   `note = {${versioned.version}}`,
   `url = {${versioned.url}}`
 ]) assert.ok(output.includes(expected), `renderer BibTeX missing: ${expected}`);
-const nonVersionedItem = current.items.find(x => x.arxiv && !x.arxiv.version);
+const nonVersionedItem = current.items.find(x => !x.arxiv.version);
 const nonVersioned = nonVersionedItem.arxiv;
 const outputWithoutVersion = renderBibtex(buildBibtex, nonVersionedItem, nonVersioned, nonVersioned.title, nonVersioned.authors.join(', '));
 assert.ok(!outputWithoutVersion.includes('note = {'), 'BibTeX must not invent a version note');
@@ -129,12 +129,3 @@ try {
 }
 
 console.log(`Structured arXiv regression passed: ${current.items.length} records; actual renderer BibTeX call includes author/title/year/eprint/archivePrefix/version/url; validator rejects duplicate structured arXiv IDs`);
-
-const eprintItem = current.items.find(x => x.eprint);
-assert.ok(eprintItem, 'missing IACR preprint');
-const e = eprintItem.eprint;
-const eprintBib = buildBibtex('eprint', {title:e.title, authors:e.authors.join(', '), year:e.year, eprint:e}, 'eprintTest');
-for (const expected of [e.title, e.authors.join(' and '), 'howpublished = {Cryptology {ePrint} Archive, Paper 2026/3121}', e.url]) assert.ok(eprintBib.includes(expected));
-assert.ok(!eprintBib.includes('archivePrefix = {arXiv}'), 'IACR must not be labeled arXiv');
-assert.ok(page.includes("item.eprint ? 'IACR ePrint' : 'arXiv'"));
-console.log('IACR ePrint citation regression passed');

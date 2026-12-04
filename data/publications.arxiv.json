@@ -1,21 +1,7 @@
 {
   "section": "arxiv",
-  "updatedAt": "2026-12-04T12:03:07.359Z",
+  "updatedAt": "2026-12-04T12:07:44.560Z",
   "items": [
-    {
-      "id": "eprint-1",
-      "eprint": {
-        "title": "Computationally Indistinguishable Learning",
-        "authors": [
-          "Matthew Gray",
-          "Taiga Hiroka",
-          "Min-Hsiu Hsieh"
-        ],
-        "year": 2026,
-        "id": "2026/3121",
-        "url": "https://eprint.iacr.org/2026/3121"
-      }
-    },
     {
       "id": "arxiv-49",
       "arxiv": {

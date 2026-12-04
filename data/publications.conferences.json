@@ -1,10 +1,10 @@
 {
   "section": "conferences",
-  "updatedAt": "2026-11-09T10:56:58.000Z",
+  "updatedAt": "2026-12-04T12:07:44.560Z",
   "items": [
     {
       "id": "conferences-47",
-      "contentHtml": "Taiga Hiroka, Matthew Gray, Min-Hsiu Hsieh. Computationally Indistinguishable Learning. The 18th Innovations in Theoretical Computer Science Conference (ITCS 2027) (2027). Accepted for presentation. [<a href=\"https://itcs-conf.org/\" target=\"_blank\" rel=\"noopener\">conference</a>].",
+      "contentHtml": "Taiga Hiroka, Matthew Gray, Min-Hsiu Hsieh. Computationally Indistinguishable Learning. The 18th Innovations in Theoretical Computer Science Conference (ITCS 2027) (2027). Accepted for presentation. [<a href=\"https://eprint.iacr.org/2026/3121\" target=\"_blank\" rel=\"noopener\">IACR ePrint:2026/3121</a>] [<a href=\"https://itcs-conf.org/\" target=\"_blank\" rel=\"noopener\">conference</a>].",
       "inproceedings": {
         "entryType": "inproceedings",
         "citationKey": "Hsieh2027ITCS",
@@ -14,7 +14,7 @@
         "year": "2027",
         "pages": "",
         "doi": "",
-        "url": "https://itcs-conf.org/",
+        "url": "https://eprint.iacr.org/2026/3121",
         "editor": "",
         "series": "",
         "volume": "",
@@ -24,7 +24,9 @@
         "issn": "",
         "urn": "",
         "note": "Accepted for presentation; conference scheduled for 12–15 January 2027.",
-        "arxiv": ""
+        "arxiv": "",
+        "eprint": "2026/3121",
+        "conferenceUrl": "https://itcs-conf.org/"
       }
     },
     {
