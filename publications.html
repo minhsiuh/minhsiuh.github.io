@@ -901,10 +901,13 @@
          */
         document.addEventListener('DOMContentLoaded', async function() {
             function updateStats({ arxivCount, journalCount, confCount }) {
-                document.getElementById('arxiv-count').textContent = arxivCount;
-                document.getElementById('journal-count').textContent = journalCount;
-                document.getElementById('conference-count').textContent = confCount;
-                document.getElementById('total-count').textContent = arxivCount + journalCount + confCount;
+                document.getElementById('arxiv-count').textContent = Number.isFinite(arxivCount) ? arxivCount : '—';
+                document.getElementById('journal-count').textContent = Number.isFinite(journalCount) ? journalCount : '—';
+                document.getElementById('conference-count').textContent = Number.isFinite(confCount) ? confCount : '—';
+                document.getElementById('total-count').textContent =
+                    [arxivCount, journalCount, confCount].every(Number.isFinite)
+                        ? arxivCount + journalCount + confCount
+                        : '—';
             }
 
             async function updateJournalStatsTable() {
@@ -1456,8 +1459,7 @@
                                   <p class="pub-authors">${esc(authorText).replace('Min-Hsiu Hsieh', '<span class="author-me">Min-Hsiu Hsieh</span>').replace('Hsieh, Min-Hsiu', '<span class="author-me">Hsieh, Min-Hsiu</span>')}</p>
                                   <div class="pub-links"><span style="color:#4b5563; margin-right:10px;">${esc(refInfo)}</span></div>
                                   <div class="pub-actions">
-                                    ${eprintLink || `<span>[${arxivLink}]</span>`}
-                                    ${conferenceLink}
+                                    <span>[${arxivLink}]</span>
                                     <span>[${doiLink}]</span>
                                     <span style="color:#9ca3af;">|</span>
                                     <button type="button" data-copy="plain" data-copy-text="${plainEnc}">Copy citation (plain)</button>
@@ -1605,7 +1607,8 @@
                     return items.length;
                 } catch (err) {
                     console.warn(`[publications] Failed to load ${dataFile}`, err);
-                    return 0;
+                    list.innerHTML = '<li class="pub-load-error">Publication data could not be loaded.</li>';
+                    return null;
                 }
             }
 
