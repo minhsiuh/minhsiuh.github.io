@@ -1,7 +1,26 @@
 {
   "section": "arxiv",
-  "updatedAt": "2026-12-04T12:07:44.560Z",
+  "updatedAt": "2026-12-18T12:00:00.000Z",
   "items": [
+    {
+      "id": "arxiv-50",
+      "arxiv": {
+        "title": "Towards Provable Quantum Advantage In Equivariant Homology",
+        "authors": [
+          "Nhat A. Nghiem",
+          "Caleb S. Khaemba",
+          "Guo-Wei Wei",
+          "Stephany M. Rodriguez",
+          "Trung V. Phan",
+          "Min-Hsiu Hsieh",
+          "Ryu Hayakawa"
+        ],
+        "year": 2026,
+        "id": "2612.20798v1",
+        "version": "v1",
+        "url": "https://arxiv.org/abs/2612.20798v1"
+      }
+    },
     {
       "id": "arxiv-49",
       "arxiv": {
